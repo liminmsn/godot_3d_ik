@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://3gt7o7yn4g34"]
+
+[ext_resource type="Texture2D" uid="uid://cgmbdvncts48o" path="res://assets/hdr/pizzo_pernice_puresky_4k.hdr" id="1_w0tx4"]
+[ext_resource type="Shader" uid="uid://boq7jylyapnxs" path="res://scene/Level_0.tres" id="2_88rgq"]
+[ext_resource type="PackedScene" uid="uid://dfhcevxrclku7" path="res://scene/Player.scn" id="3_spvcj"]
+
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_88rgq"]
+night_sky = ExtResource("1_w0tx4")
+
+[sub_resource type="Sky" id="Sky_spvcj"]
+sky_material = SubResource("PhysicalSkyMaterial_88rgq")
+
+[sub_resource type="Environment" id="Environment_wcdrp"]
+background_mode = 2
+sky = SubResource("Sky_spvcj")
+volumetric_fog_density = 0.06
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_spvcj"]
+render_priority = 0
+shader = ExtResource("2_88rgq")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_w0tx4"]
+material = SubResource("ShaderMaterial_spvcj")
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_spvcj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_spvcj"]
+size = Vector3(2.0031738, 0.5008545, 1.8944092)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wcdrp"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_spvcj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wcdrp"]
+
+[node name="Level0" type="Node" unique_id=1244980721]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1466252136]
+environment = SubResource("Environment_wcdrp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=378981271]
+transform = Transform3D(10.697, 0, 0, 0, 1.338, 0, 0, 0, 10, -0.0022087097, 0, -0.004814148)
+mesh = SubResource("PlaneMesh_w0tx4")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=82740638]
+physics_material_override = SubResource("PhysicsMaterial_spvcj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=502931577]
+transform = Transform3D(1, 0, 0, 0, 0.9999567, 0, 0, 0, 0.99996656, -0.06359863, -0.24956524, 0.029722702)
+shape = SubResource("BoxShape3D_spvcj")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1110889549]
+transform = Transform3D(0.91663814, -0.17251429, 0.36057377, -0.36920765, -0.019750524, 0.929137, -0.15316787, -0.98480904, -0.081797674, -1.1920929e-07, 3.467585, -0.058654785)
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=515317305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0911279, 1.1673145, -2.1791618)
+physics_material_override = SubResource("PhysicsMaterial_wcdrp")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="RigidBody3D" unique_id=847870271]
+mesh = SubResource("PrismMesh_spvcj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=763296085]
+shape = SubResource("BoxShape3D_wcdrp")
+
+[node name="Player" parent="." unique_id=921610442 instance=ExtResource("3_spvcj")]

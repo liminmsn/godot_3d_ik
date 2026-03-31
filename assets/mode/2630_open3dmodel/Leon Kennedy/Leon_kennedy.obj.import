@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bfp33dwdto4xf"
+path="res://.godot/imported/Leon_kennedy.obj-5f036c9fac22b655382fd19cdb22d493.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Leon_kennedy.obj-5f036c9fac22b655382fd19cdb22d493.mesh"]
+
+source_file="res://assets/mode/2630_open3dmodel/Leon Kennedy/Leon_kennedy.obj"
+dest_files=["res://.godot/imported/Leon_kennedy.obj-5f036c9fac22b655382fd19cdb22d493.mesh", "res://.godot/imported/Leon_kennedy.obj-5f036c9fac22b655382fd19cdb22d493.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
